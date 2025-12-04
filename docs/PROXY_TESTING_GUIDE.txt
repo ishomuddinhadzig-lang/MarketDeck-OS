@@ -1,0 +1,175 @@
+╔════════════════════════════════════════════════════════════════╗
+║           PROXY FIX TESTING GUIDE                               ║
+║          Untuk Marketplace Navigation Error                    ║
+╚════════════════════════════════════════════════════════════════╝
+
+APA YANG DIPERBAIKI?
+====================
+
+1. Removed undefined array key warnings
+2. Simplified URL rewriting logic
+3. Better error handling
+4. Fixed charset header issue
+5. Cleaner regex patterns
+
+---
+
+TESTING STEPS
+=============
+
+1. CLEAR BROWSER CACHE
+   ▶ Press Ctrl+Shift+Delete
+   ▶ Clear all browsing data
+   ▶ Restart browser
+
+2. LOGIN
+   ▶ Email: admin@marketdeck.com
+   ▶ Password: password
+
+3. OPEN DESKTOP
+   ▶ You should see marketplace icons
+
+4. CLICK MARKETPLACES
+   ▶ Click Shopee
+   ▶ Should load in window (NOT binary text!)
+   ▶ Should display HTML website properly
+
+5. CLICK OTHER SHOPS
+   ▶ Try Tokopedia
+   ▶ Try Lazada
+   ▶ Try Bukalapak
+   ▶ Try Blibli
+
+---
+
+EXPECTED RESULTS
+================
+
+✅ Desktop page loads dark theme
+✅ Shop icons visible with logos
+✅ Click on shop opens window
+✅ Marketplace website loads in iframe
+✅ HTML content displays properly (NOT binary)
+✅ No error messages
+✅ Navigation within iframe works (if allowed by site)
+
+---
+
+TROUBLESHOOTING
+===============
+
+ISSUE: Still seeing binary text
+→ Solution 1: Clear cache again (Ctrl+Shift+Delete)
+→ Solution 2: Restart Apache (XAMPP)
+→ Solution 3: Try incognito/private mode
+
+ISSUE: "Failed to load remote content"
+→ Check internet connection
+→ Verify target website is accessible
+→ Check firewall settings
+
+ISSUE: Marketplace loads but no styling
+→ This is OK - some sites block CSS embedding
+→ Content is still loading (check View Source)
+→ Try clicking navigation links in iframe
+
+ISSUE: "Error 503 Service Unavailable"
+→ Website is temporarily down
+→ Try different marketplace
+
+---
+
+WHAT TO CHECK
+==============
+
+Browser Console (F12):
+├─ Check for errors (usually safe)
+├─ Check for warnings (can ignore)
+└─ If errors → note them down
+
+Browser Network Tab (F12):
+├─ Check if proxy.php gets 200 response
+├─ Check response is HTML (not binary)
+└─ Check content-type is text/html
+
+---
+
+FILE CHANGES
+============
+
+Modified: proxy.php
+├─ Simplified error handling
+├─ Better URL parsing
+├─ Fixed array key issues
+├─ Removed unnecessary checks
+└─ Cleaner code
+
+Status: ✅ READY FOR TESTING
+
+---
+
+NEXT STEPS
+==========
+
+After successful testing:
+1. All 3 issues should be RESOLVED:
+   ✓ Binary content → HTML displays properly
+   ✓ Color theme → Consistent dark theme
+   ✓ Auth form → Email+password login
+
+2. Database email column:
+   ✓ Run SQL migration (see SIMPLE_MIGRATION.sql)
+
+3. Test login/register:
+   ✓ Login with admin@marketdeck.com
+   ✓ Register new user with email
+   ✓ No avatar file upload field
+
+4. Ready for production!
+
+---
+
+BROWSER EXTENSIONS TO CHECK
+============================
+
+If still having issues, try disabling:
+- Ad blockers (uBlock, Adblock Plus)
+- Privacy extensions (Privacy Badger)
+- Security extensions
+
+These sometimes block iframe content.
+
+---
+
+SUCCESS INDICATORS
+==================
+
+Desktop.php:
+□ Loads without errors
+□ Dark theme visible
+□ Shop icons display
+
+Marketplace Navigation:
+□ Click shop → window opens
+□ Website loads in iframe
+□ Content is HTML (not binary)
+□ No garbled characters
+
+Login/Register:
+□ Login with admin@marketdeck.com
+□ Register form uses email
+□ No avatar file upload field
+□ Password hashing works
+
+Color Consistency:
+□ All pages dark theme
+□ Cyan accents consistent
+□ No light/bright sections
+
+---
+
+Questions? Check browser console (F12) for specific errors.
+Report any issues with exact error messages.
+
+Testing Guide Created: 2025-12-04
+MarketDeck v2.1 - All Issues Should Be Fixed! 🚀

@@ -1,0 +1,484 @@
+╔════════════════════════════════════════════════════════════════╗
+║          TESTING CHECKLIST - MarketDeck v2.2                    ║
+║      Server-Side Embedded Content with Window Management        ║
+╚════════════════════════════════════════════════════════════════╝
+
+TEST SETUP
+==========
+
+Prerequisites:
+□ Browser cache cleared (Ctrl+Shift+Delete)
+□ Browser cookies cleared
+□ XAMPP running (Apache + MySQL)
+□ MarketDeck URL: http://localhost/marketdeck/
+□ PHP 7.4+ installed
+□ cURL extension enabled
+
+Credentials:
+□ Email: admin@marketdeck.com
+□ Password: [your password]
+
+---
+
+PHASE 1: LOGIN & AUTHENTICATION (5 minutes)
+============================================
+
+Test 1.1: Login Page Display
+[ ] Go to http://localhost/marketdeck/
+[ ] See login form with Email + Password fields
+[ ] See "Login" button
+[ ] See "Create account?" link
+
+Test 1.2: Email-Based Login
+[ ] Enter: admin@marketdeck.com
+[ ] Enter: correct password
+[ ] Click Login
+[ ] Should redirect to desktop.php
+[ ] No username field shown
+
+Test 1.3: Remember Session
+[ ] Check browser console (F12) for errors
+[ ] Should show no CORS errors
+[ ] Should show no authentication errors
+
+Expected Result: ✓ Login works, session created, redirected to desktop
+
+---
+
+PHASE 2: DESKTOP INTERFACE (5 minutes)
+=======================================
+
+Test 2.1: Desktop Layout
+[ ] Taskbar visible at bottom
+[ ] Marketplace icons displayed (Shopee, Tokopedia, Lazada, etc)
+[ ] Clean dark theme throughout
+[ ] No binary or corrupted text visible
+[ ] Responsive to screen resize
+
+Test 2.2: Color Consistency
+[ ] Check dark theme applied
+[ ] Background color: #0a0e27 (very dark blue)
+[ ] Text color: white/light
+[ ] Consistent across desktop area
+[ ] Icons properly colored
+
+Test 2.3: Window System Ready
+[ ] Desktop ready for window operations
+[ ] No errors in console
+[ ] Taskbar interactive
+
+Expected Result: ✓ Desktop clean and ready, theme consistent
+
+---
+
+PHASE 3: MARKETPLACE WINDOW LOADING (10 minutes)
+================================================
+
+Test 3.1: Shopee Window Creation
+[ ] Click "Shopee" icon
+[ ] Window div created
+[ ] Loading spinner visible (rotating animation)
+[ ] Window title shows "Shopee"
+[ ] Close button (×) visible in title bar
+
+Test 3.2: Content Loading
+[ ] Wait 2-3 seconds
+[ ] Loading spinner disappears
+[ ] Content starts to display
+[ ] Should see Shopee website content
+[ ] Should NOT see binary text (✗ this was the bug)
+[ ] Should NOT see garbled characters
+
+Test 3.3: Content Completeness
+[ ] Shopee homepage visible
+[ ] Categories visible
+[ ] Products visible
+[ ] Search bar visible
+[ ] Header content proper HTML (not binary)
+
+Test 3.4: Error Handling
+[ ] Check browser console (F12)
+[ ] Should NOT see CORS errors
+[ ] Should NOT see X-Frame-Options errors
+[ ] Network tab: content_proxy.php called ✓
+[ ] Response: JSON format ✓
+
+Expected Result: ✓ Shopee content loaded in window (no binary display)
+
+---
+
+PHASE 4: WINDOW MANAGEMENT (5 minutes)
+======================================
+
+Test 4.1: Window Dragging
+[ ] Click on window title bar
+[ ] Drag window around screen
+[ ] Window follows mouse smoothly
+[ ] Drop window at new location
+[ ] Window stays at new position
+
+Test 4.2: Window Minimize
+[ ] Look at window title bar
+[ ] Find minimize button (_)
+[ ] Click minimize button
+[ ] Window collapses
+[ ] Taskbar entry remains
+[ ] Desktop now visible
+
+Test 4.3: Window Restore
+[ ] Click taskbar entry for minimized window
+[ ] Window restores to previous position
+[ ] Window returns to full size
+[ ] Content still loaded ✓
+
+Test 4.4: Window Close
+[ ] Click close button (×) on window
+[ ] Window disappears
+[ ] Taskbar entry removed
+[ ] Content unloaded
+[ ] Desktop clean
+
+Test 4.5: Multiple Windows
+[ ] Click Shopee icon → window opens
+[ ] Click Tokopedia icon → 2nd window opens
+[ ] Both windows visible simultaneously
+[ ] Can drag each independently
+[ ] Can minimize each independently
+[ ] Content loads in each window
+
+Expected Result: ✓ All window operations work smoothly
+
+---
+
+PHASE 5: EMBEDDED CONTENT NAVIGATION (10 minutes)
+==================================================
+
+Test 5.1: Internal Navigation
+[ ] In Shopee window, click a category link
+[ ] Wait for loading spinner
+[ ] New category content loads
+[ ] Still in same window (not new tab)
+[ ] Content properly displayed
+
+Test 5.2: Product Navigation
+[ ] Click on a product link
+[ ] Wait for loading
+[ ] Product page should display
+[ ] Content shown in window
+[ ] No popup or new tab
+
+Test 5.3: Search Functionality
+[ ] Find search bar in content
+[ ] Type search term
+[ ] Click search button
+[ ] Wait for results
+[ ] Search results displayed in window
+
+Test 5.4: Back Navigation
+[ ] Use browser back button or content links
+[ ] Should navigate within window content
+[ ] Previous content loads
+[ ] Window maintains position
+
+Expected Result: ✓ Navigation works within window context
+
+---
+
+PHASE 6: MULTIPLE MARKETPLACE TESTING (15 minutes)
+==================================================
+
+Test 6.1: Shopee
+[ ] Click Shopee icon
+[ ] Content loads: ✓ / ✗
+[ ] Display quality: Good / Partial / Poor
+[ ] Navigation works: ✓ / ✗
+[ ] No errors: ✓ / ✗
+
+Test 6.2: Tokopedia
+[ ] Click Tokopedia icon
+[ ] Content loads: ✓ / ✗
+[ ] Display quality: Good / Partial / Poor
+[ ] Navigation works: ✓ / ✗
+[ ] No errors: ✓ / ✗
+
+Test 6.3: Lazada
+[ ] Click Lazada icon
+[ ] Content loads: ✓ / ✗
+[ ] Display quality: Good / Partial / Poor
+[ ] Navigation works: ✓ / ✗
+[ ] No errors: ✓ / ✗
+
+Test 6.4: Bukalapak
+[ ] Click Bukalapak icon
+[ ] Content loads: ✓ / ✗
+[ ] Display quality: Good / Partial / Poor
+[ ] Navigation works: ✓ / ✗
+[ ] No errors: ✓ / ✗
+
+Test 6.5: Blibli
+[ ] Click Blibli icon
+[ ] Content loads: ✓ / ✗
+[ ] Display quality: Good / Partial / Poor
+[ ] Navigation works: ✓ / ✗
+[ ] No errors: ✓ / ✗
+
+Test 6.6: JD.ID
+[ ] Click JD.ID icon
+[ ] Content loads: ✓ / ✗
+[ ] Display quality: Good / Partial / Poor
+[ ] Navigation works: ✓ / ✗
+[ ] No errors: ✓ / ✗
+
+Expected Result: Most marketplaces should load with basic content visible
+
+---
+
+PHASE 7: ANALYTICS VERIFICATION (5 minutes)
+============================================
+
+Test 7.1: Click Tracking
+[ ] Click multiple marketplace icons
+[ ] Note: admin@marketdeck.com, shop names
+[ ] Open PHPMyAdmin: http://localhost/phpmyadmin/
+[ ] Go to: marketdeck → activity_logs
+[ ] Verify entries created for each click
+
+Test 7.2: Log Data Quality
+[ ] Each log entry should have:
+  □ timestamp (datetime)
+  □ user_id (number)
+  □ shop_id (number)
+  □ action (click or view)
+  □ details (shop name)
+
+Test 7.3: Multiple Click Tracking
+[ ] Click 5 different shops
+[ ] Should see 5 entries in activity_logs
+[ ] Timestamps should be different
+[ ] shop_id should match clicked shops
+
+Expected Result: ✓ Analytics working, clicks recorded
+
+---
+
+PHASE 8: ERROR SCENARIOS (5 minutes)
+====================================
+
+Test 8.1: Network Error
+[ ] Temporarily disable internet
+[ ] Try to load marketplace
+[ ] Should see friendly error message (not crash)
+[ ] Error should explain issue
+
+Test 8.2: Invalid URL
+[ ] If URL in database is wrong
+[ ] Should show error in window
+[ ] Should not crash MarketDeck
+
+Test 8.3: Slow Connection
+[ ] Open DevTools network throttle (slow 3G)
+[ ] Click marketplace icon
+[ ] Should see loading spinner
+[ ] Should eventually load (may take longer)
+[ ] Spinner should persist until loaded
+
+Test 8.4: Content Too Large
+[ ] Load marketplace with lots of content
+[ ] Window should scroll
+[ ] No layout breaking
+[ ] Performance acceptable
+
+Expected Result: ✓ Error handling graceful, UX maintained
+
+---
+
+PHASE 9: PERFORMANCE CHECK (5 minutes)
+======================================
+
+Test 9.1: Load Time
+[ ] Click Shopee → Measure to first content
+[ ] Should be under 5 seconds
+[ ] Acceptable: 2-4 seconds typical
+
+Test 9.2: Responsiveness
+[ ] After content loads, interact
+[ ] Click links should be responsive
+[ ] No lag or freezing
+[ ] Smooth scrolling within window
+
+Test 9.3: Memory Usage
+[ ] Open DevTools (F12) → Performance
+[ ] Open 3 marketplace windows
+[ ] Check memory usage
+[ ] Should not exceed 200MB total
+[ ] No memory leaks after close
+
+Test 9.4: CPU Usage
+[ ] Monitor CPU in Task Manager
+[ ] Should not spike when browsing
+[ ] Should be reasonable when loading
+[ ] Should return to low when idle
+
+Expected Result: ✓ Performance acceptable, no issues
+
+---
+
+PHASE 10: BROWSER COMPATIBILITY (5 minutes)
+============================================
+
+Test with Different Browsers (Optional):
+
+Chrome:
+[ ] Test Phase 3-5 (basic functionality)
+[ ] Should work: ✓ / ✗
+[ ] Issues: [list any]
+
+Firefox:
+[ ] Test Phase 3-5 (basic functionality)
+[ ] Should work: ✓ / ✗
+[ ] Issues: [list any]
+
+Edge:
+[ ] Test Phase 3-5 (basic functionality)
+[ ] Should work: ✓ / ✗
+[ ] Issues: [list any]
+
+Expected Result: ✓ Works in Chrome/Firefox/Edge
+
+---
+
+SUMMARY CHECKLIST
+=================
+
+Critical Tests (Must Pass):
+□ Phase 1: Login works
+□ Phase 2: Desktop interface clean
+□ Phase 3: Marketplace content loads (NO BINARY TEXT)
+□ Phase 4: Window operations (drag, minimize, close)
+□ Phase 7: Analytics tracking
+
+Important Tests (Should Pass):
+□ Phase 5: Navigation within windows
+□ Phase 6: Multiple marketplaces work
+□ Phase 8: Error handling graceful
+
+Optional Tests (Nice-to-Have):
+□ Phase 9: Performance good
+□ Phase 10: Multiple browsers
+
+---
+
+FINAL VERDICT
+=============
+
+Success Criteria:
+
+✅ PASS: If all Critical tests pass
+   → Solution ready for production
+
+⚠️ PARTIAL: If most tests pass but some issues
+   → Can use with known limitations
+
+❌ FAIL: If Critical tests fail
+   → Need further debugging
+
+---
+
+SCORING GUIDE
+=============
+
+Count passing tests:
+
+30+ passing = Excellent (Ready for production)
+25-29 passing = Good (Minor issues to fix)
+20-24 passing = Acceptable (Limitations acceptable)
+<20 passing = Issues (Needs debugging)
+
+---
+
+LOGGING TEST RESULTS
+====================
+
+For each phase, record:
+- Date tested: _______________
+- Time spent: _______________
+- Pass/Fail: _______________
+- Issues found: _______________
+- Browser used: _______________
+- Resolution: _______________
+
+---
+
+COMMON ISSUES & SOLUTIONS
+==========================
+
+Issue: Content not loading
+Solution:
+1. Clear cache (Ctrl+Shift+Delete)
+2. Check PHP cURL enabled
+3. Check server log for errors
+4. Try different marketplace first
+
+Issue: Binary text showing
+Solution:
+1. Verify content_proxy.php created
+2. Check if cURL working
+3. Verify PHP error log
+4. May be server-side issue
+
+Issue: Window not dragging
+Solution:
+1. Ensure JavaScript loaded
+2. Check browser console
+3. Verify desktop.php loaded fully
+4. Try refresh
+
+Issue: Marketplace always loading
+Solution:
+1. Check internet connection
+2. Check PHP execution time
+3. Verify marketplace URL valid
+4. Try different marketplace
+
+Issue: Clicks not tracked
+Solution:
+1. Verify track_click.php exists
+2. Check database connection
+3. Verify activity_logs table
+4. Check MySQL running
+
+---
+
+NEXT STEPS
+==========
+
+After testing:
+
+1. If all pass:
+   → MarketDeck v2.2 ready!
+   → Can deploy to production
+   → Update documentation
+
+2. If some fail:
+   → Document specific issues
+   → Provide details for debugging
+   → Prioritize critical fixes
+
+3. If major issues:
+   → Revert to previous version
+   → Debug and iterate
+   → Test again
+
+---
+
+Questions or Issues?
+Contact: [admin] for support
+Documentation: Check EMBEDDED_CONTENT_SOLUTION.md
+
+Good luck with testing! 🚀
+
+---
+
+Test Completed: _______________
+Tester Name: _______________
+Status: ✓ PASS / ⚠️ PARTIAL / ❌ FAIL

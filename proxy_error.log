@@ -1,0 +1,8 @@
+[04-Dec-2025 15:36:58 Europe/Berlin] Proxy cURL Error for URL (https://shopee.co.id): HTTP/2 stream 0 was not closed cleanly: PROTOCOL_ERROR (err 1)
+[04-Dec-2025 15:37:38 Europe/Berlin] Proxy cURL Error for URL (https://shopee.co.id): HTTP/2 stream 0 was not closed cleanly: PROTOCOL_ERROR (err 1)
+[04-Dec-2025 15:37:41 Europe/Berlin] Proxy HTTP Error for URL (https://www.blibli.com): 403
+[04-Dec-2025 15:40:52 Europe/Berlin] Proxy cURL Error for URL (https://shopee.co.id): HTTP/2 stream 0 was not closed cleanly: PROTOCOL_ERROR (err 1)
+[04-Dec-2025 16:00:05 Europe/Berlin] Proxy cURL Error for URL (https://www.google.com): Unrecognized content encoding type. libcurl understands deflate, gzip content encodings.
+[04-Dec-2025 16:08:31 Europe/Berlin] Proxy Error: Invalid URL provided.
+[04-Dec-2025 16:09:01 Europe/Berlin] Proxy HTTP Error for URL (https://www.blibli.com): 403
+[04-Dec-2025 16:09:02 Europe/Berlin] Proxy HTTP Error for URL (https://www.blibli.com): 403

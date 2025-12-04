@@ -1,0 +1,155 @@
+╔════════════════════════════════════════════════════════════════╗
+║         MarketDeck v2.1 - Cara Update Email Column              ║
+║                   Untuk Database Existing                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+⚠️  BACKUP DATABASE DULU SEBELUM MENJALANKAN!
+=========================================
+
+CARA 1: Menggunakan phpMyAdmin (PALING MUDAH)
+=============================================
+
+1. Buka phpMyAdmin
+   → URL: http://localhost/phpmyadmin
+
+2. Pilih database "db_marketdeck"
+
+3. Klik tab "SQL" (atas)
+
+4. Copy-paste isi file "migrate_email_column.sql" ke text area
+
+5. Klik tombol "Go" (atau Execute)
+
+6. Selesai! Email column sudah ditambah
+
+---
+
+CARA 2: Menggunakan MySQL Command Line
+========================================
+
+1. Buka Command Prompt
+
+2. Masuk ke MySQL:
+   → mysql -u root -p
+
+3. Masukkan password (biasanya kosong untuk XAMPP, tekan Enter)
+
+4. Run script:
+   → source C:\xampp\htdocs\marketdeck\migrate_email_column.sql
+
+5. Selesai!
+
+---
+
+CARA 3: Langsung di Command Prompt (1 baris)
+==============================================
+
+mysql -u root < C:\xampp\htdocs\marketdeck\migrate_email_column.sql
+
+---
+
+CEK APAKAH BERHASIL
+===================
+
+Setelah menjalankan script, cek di phpMyAdmin:
+
+1. Pilih database db_marketdeck
+2. Pilih tabel users
+3. Klik "Structure" tab
+4. Cari apakah ada column "email"
+
+Atau run SQL query:
+   → DESCRIBE users;
+
+Hasil harusnya:
+   id     | int(11)       | PRIMARY KEY
+   email  | varchar(100)  | UNIQUE      ← Harus ada ini
+   username | varchar(50)  | 
+   password | varchar(255) | 
+   role   | enum('admin','user')
+   avatar | varchar(255)  |
+   created_at | timestamp  |
+
+---
+
+JIKA ADA ERROR
+==============
+
+Error: "Duplicate entry"
+→ Email sudah ada di column
+→ Berarti migration sudah sukses sebelumnya
+
+Error: "Column 'email' already exists"
+→ Email column sudah ada
+→ Semua beres, tidak perlu jalankan lagi
+
+Error Lain:
+→ Check apakah database db_marketdeck exist
+→ Run command: CREATE DATABASE IF NOT EXISTS db_marketdeck;
+
+---
+
+SETELAH MIGRATION BERHASIL
+===========================
+
+1. Check email column exist
+   SELECT id, email, username FROM users;
+
+2. Update default admin email (jika perlu):
+   UPDATE users SET email = 'admin@yourdomain.com' 
+   WHERE role = 'admin';
+
+3. Verify admin dapat login dengan:
+   Email: admin@marketdeck.com (atau email yang baru)
+   Password: password
+
+4. Test register dengan email baru
+
+5. Clear browser cookies jika perlu
+
+---
+
+DEFAULT DATA SETELAH MIGRATION
+==============================
+
+Admin User:
+   Email: admin@marketdeck.com
+   Username: admin
+   Password: password
+   Role: admin
+
+Existing Users:
+   Email: user{id}@marketdeck.local
+   (Contoh: user1@marketdeck.local, user2@marketdeck.local)
+   
+UPDATE EMAIL MANUALLY:
+   UPDATE users SET email = 'actual@email.com' 
+   WHERE username = 'username';
+
+---
+
+FILE YANG DIGUNAKAN
+===================
+
+- migrate_email_column.sql  ← SQL script
+- Ini adalah file instruksi
+
+---
+
+QUESTIONS?
+==========
+
+Jika ada masalah:
+
+1. Check database backup sudah dibuat
+2. Restart Apache/MySQL jika perlu
+3. Clear session/cookies browser
+4. Try dengan incognito/private mode
+5. Check error di browser console (F12)
+
+Semua perbaikan sudah selesai!
+✅ Binary content fixed
+✅ Color theme consistent
+✅ Email authentication ready
+
+Siap untuk testing dan production! 🚀
